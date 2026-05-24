@@ -8,7 +8,7 @@
     />
 
     <div class="title">
-      HERO MEMORI
+      ŽIVOTINJSKI MEMORY
     </div>
 
     <div class="title-dva">
@@ -36,7 +36,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import bgArt from 'src/slike/bgart.png'
+import bgArt from 'src/slike/bgart2.png'
 
 const router = useRouter()
 

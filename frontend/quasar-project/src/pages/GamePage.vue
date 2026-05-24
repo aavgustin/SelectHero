@@ -149,13 +149,16 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import musicFile from 'src/zvuk/music.mp3'
+import clickFile from 'src/zvuk/click1.mp3'
+
 const route = useRoute()
 const router = useRouter()
 
 const mode = route.query.mode
 
 const phase = ref('memorize')
-const vrijeme = ref(mode === 'easy' ? 10 : 5)
+const vrijeme = ref(mode === 'easy' ? 10 : 8)
 const showCharacters = ref(true)
 
 const slots = ref([])
@@ -169,6 +172,9 @@ const showResult = ref(false)
 const isMobile = ref(false)
 const forceLandscape = ref(false)
 
+const music = new Audio(musicFile)
+const clickSound = new Audio(clickFile)
+
 function checkDevice () {
   const w = window.innerWidth
   const h = window.innerHeight
@@ -180,11 +186,11 @@ function checkDevice () {
 const colors = ['#ff6b6b', '#4dabf7', '#ffd43b', '#69db7c', '#b197fc']
 
 const characters = [
-  'src/slike/kingHighRes.png',
-  'src/slike/elfHighRes.png',
-  'src/slike/pirateHighRes.png',
-  'src/slike/wizardHighRes.png',
-  'src/slike/knightHighRes.png'
+  'src/slike/lion.png',
+  'src/slike/hippo.png',
+  'src/slike/bird.png',
+  'src/slike/zebra.png',
+  'src/slike/dog.png'
 ]
 
 function shuffle (array) {
@@ -229,6 +235,9 @@ function startTimer () {
 }
 
 function selectBankItem (item) {
+  clickSound.currentTime = 0
+  clickSound.play()
+
   selectedItem.value = item
 }
 
@@ -279,10 +288,16 @@ function startRevealPhase () {
 }
 
 function restart () {
+  music.pause()
+  music.currentTime = 0
+
   router.go(0)
 }
 
 function goHome () {
+  music.pause()
+  music.currentTime = 0
+
   router.push('/')
 }
 
@@ -290,11 +305,18 @@ onMounted(() => {
   initGame()
   startTimer()
   checkDevice()
+
+  music.loop = true
+  music.volume = 0.2
+  music.play()
+
   window.addEventListener('resize', checkDevice)
   window.addEventListener('orientationchange', checkDevice)
 })
 
 onBeforeUnmount(() => {
+  music.pause()
+
   window.removeEventListener('resize', checkDevice)
   window.removeEventListener('orientationchange', checkDevice)
 })
