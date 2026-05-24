@@ -32,6 +32,7 @@
       class="menu-btn"
       unelevated
       no-caps
+      @click="exitApp"
     />
 
     <q-dialog v-model="showInstructions">
@@ -82,6 +83,14 @@ const showInstructions = ref(false)
 
 function goToChoose () {
   router.push('/choose')
+}
+
+function exitApp () {
+  if (window?.electronAPI?.closeApp) {
+    window.electronAPI.closeApp()
+  } else {
+    window.close()
+  }
 }
 </script>
 

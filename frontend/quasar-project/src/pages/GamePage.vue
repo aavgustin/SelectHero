@@ -149,6 +149,12 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import lion from 'src/slike/lion.png'
+import hippo from 'src/slike/hippo.png'
+import bird from 'src/slike/bird.png'
+import zebra from 'src/slike/zebra.png'
+import dog from 'src/slike/dog.png'
+
 import musicFile from 'src/zvuk/music.mp3'
 import clickFile from 'src/zvuk/click1.mp3'
 
@@ -186,11 +192,11 @@ function checkDevice () {
 const colors = ['#ff6b6b', '#4dabf7', '#ffd43b', '#69db7c', '#b197fc']
 
 const characters = [
-  'src/slike/lion.png',
-  'src/slike/hippo.png',
-  'src/slike/bird.png',
-  'src/slike/zebra.png',
-  'src/slike/dog.png'
+  lion,
+  hippo,
+  bird,
+  zebra,
+  dog
 ]
 
 function shuffle (array) {
@@ -291,7 +297,10 @@ function restart () {
   music.pause()
   music.currentTime = 0
 
-  router.go(0)
+  initGame()
+  startTimer()
+  showCharacters.value = true
+  phase.value = 'memorize'
 }
 
 function goHome () {
