@@ -300,12 +300,14 @@ function startRevealPhase () {
 
   setTimeout(() => {
     phase.value = 'result'
-  }, 2000)
+  }, 3000)
 }
 
 function restart () {
   music.pause()
   music.currentTime = 0
+  vrijeme.value = mode === 'easy' ? 10 : 8
+  music.play()
 
   initGame()
   startTimer()
