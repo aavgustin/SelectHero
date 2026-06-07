@@ -199,6 +199,7 @@ const characters = [
   dog
 ]
 
+//mathrandom kako bi kloirana lista bio zapravo random, a kopija je da se prava lista ne izmjeni
 function shuffle (array) {
   return [...array].sort(() => Math.random() - 0.5)
 }
@@ -207,9 +208,11 @@ function initGame () {
   const count = mode === 'easy' ? 3 : 5
   totalSlots.value = count
 
+//nasumični izbor životinja i boja iz njihovih varijabli
   const selectedCharacters = shuffle(characters).slice(0, count)
   const selectedColors = shuffle(colors).slice(0, count)
 
+//stvaranje objekta od "i" životinje i boje
   const assigned = selectedCharacters.map((char, i) => ({
     id: i,
     color: selectedColors[i],
@@ -219,6 +222,7 @@ function initGame () {
 
   slots.value = shuffle(assigned)
 
+// izbor životinja u banci mora odgovarati onome koji su prikazani
   bank.value = shuffle(
     selectedCharacters.map((img, i) => ({
       id: i,
@@ -228,6 +232,7 @@ function initGame () {
   )
 }
 
+//funkcija koja mijenja fazu kada je timer nula, i koja se pokreće na play again
 function startTimer () {
   const interval = setInterval(() => {
     vrijeme.value--
@@ -240,6 +245,7 @@ function startTimer () {
   }, 1000)
 }
 
+//pohrana odabrane životinje iz banke u varijablu
 function selectBankItem (item) {
   clickSound.currentTime = 0
   clickSound.play()
@@ -247,9 +253,11 @@ function selectBankItem (item) {
   selectedItem.value = item
 }
 
+//postavljanje odabrane životinje u neki slot
 function onSlotClick (slot) {
   if (!selectedItem.value) return
 
+  //zamjena životinje u slotu ako vec postoji
   if (slot.placed) {
     const old = bank.value.find(b => b.img === slot.placed)
     if (old) old.used = false
@@ -262,6 +270,7 @@ function onSlotClick (slot) {
   checkIfFinished()
 }
 
+//vracanje zivotinje iz slota u banku
 function onPlacedClick (slot) {
   const item = bank.value.find(b => b.img === slot.placed)
   if (item) item.used = false
@@ -283,6 +292,7 @@ function calculateScore () {
   ).length
 }
 
+//prikaz rezultata kada je gotovo
 function startRevealPhase () {
   calculateScore()
   showResult.value = true
